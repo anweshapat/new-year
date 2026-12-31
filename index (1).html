@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Happy New Year 2027">
+<meta property="og:description" content="A little something for you. Tap to open.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://anweshapat.github.io/new-year/">
+<meta property="og:image" content="https://anweshapat.github.io/new-year/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="628">
+<meta name="theme-color" content="#070d26">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playball&family=Lora:wght@500&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{color-scheme:dark;background:linear-gradient(#070d26,#16245a 62%,#4a2a63);color:#ffe9b8;font:500 16px/1.4 Lora,Georgia,serif;overflow:hidden;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#city{position:absolute;bottom:0;left:0;width:100%;height:24%}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+main{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#card{position:relative;aspect-ratio:895/1120;width:min(92vw,calc((100vh - 96px)*.799));width:min(92vw,calc((100dvh - 96px)*.799));perspective:1600px;transform:scale(.86);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.open #card{transform:none}
+#card img{display:block;width:100%;height:100%;border-radius:6px;box-shadow:0 18px 50px #0009}
+.door{position:absolute;top:0;width:50.2%;height:100%;overflow:hidden;background:linear-gradient(120deg,#a3186a,#6d0b46);transition:transform 1.7s cubic-bezier(.6,0,.25,1),opacity .5s 1.2s;backface-visibility:hidden}
+.door svg{position:absolute;top:0;width:200%;height:100%}
+.l{left:0;transform-origin:left;border-radius:6px 0 0 6px}.r{right:0;transform-origin:right;border-radius:0 6px 6px 0}
+.l svg{left:0}.r svg{right:0}
+.open .l{transform:rotateY(-118deg);opacity:0}.open .r{transform:rotateY(118deg);opacity:0}
+#seal{position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;translate:-50% -50%;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffeeb9,#e3b553 55%,#a87420);color:#5b0a3b;font:400 clamp(22px,6vmin,40px)/1 Playball,Georgia,serif;box-shadow:0 6px 18px #0007,inset 0 0 0 5px #fff3,inset 0 0 0 7px #8a5a1466;cursor:pointer;animation:beat 1.3s ease-in-out infinite;transition:opacity .35s,transform .35s}
+#seal:focus-visible,#again:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.open #seal{opacity:0;transform:scale(1.6);pointer-events:none;animation:none;visibility:hidden;transition:opacity .35s,transform .35s,visibility 0s .35s}
+@keyframes beat{50%{transform:scale(1.07)}}
+#foot{display:flex;align-items:center;gap:14px;opacity:0;transition:opacity 1s 1.8s;text-shadow:0 1px 6px #000;position:relative;z-index:4;visibility:hidden}
+.open #foot{opacity:1;visibility:visible}
+#again{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #ffdf94;background:#7d0f4f;color:#ffe9b8;font:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="city" preserveAspectRatio="none" viewBox="0 0 400 100" aria-hidden="true"></svg>
+<main>
+<div id="card">
+<img src="card.jpg" width="895" height="1120" alt="Illustrated family of four on a balcony at night with fireworks. Happy New Year 2027. Wishing you a year full of happiness and love from the Pattanayak's.">
+<div class="door l"></div><div class="door r"></div>
+<button id="seal">Open me</button>
+</div>
+<div id="foot"><span>Tap anywhere for fireworks</span><button id="again">Play again</button></div>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>{
+const $=s=>document.querySelector(s),B=document.body,R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// cover art, drawn once and shared by both doors
+const curl='<path d="M50 190V70Q50 50 70 50H190M50 150c50 0 80-30 60-55s-50 0-30 15M150 50c0 50-30 80-55 60"/>';
+const rays=[...Array(36)].map((_,i)=>{const a=i*Math.PI/18,r=i%2?330:270;return`<path d="M${447+205*Math.cos(a)} ${560+205*Math.sin(a)}L${447+r*Math.cos(a)} ${560+r*Math.sin(a)}"/><circle cx="${447+(r+16)*Math.cos(a)}" cy="${560+(r+16)*Math.sin(a)}" r="5" fill="#f3cf7a"/>`}).join('');
+document.querySelectorAll('.door').forEach(d=>d.innerHTML=`<svg viewBox="0 0 895 1120" fill="none" stroke="#f3cf7a" stroke-width="5" stroke-linecap="round" aria-hidden="true"><rect x="28" y="28" width="839" height="1064" rx="8"/>${['','translate(895 0) scale(-1 1)','translate(0 1120) scale(1 -1)','translate(895 1120) scale(-1 -1)'].map(t=>`<g transform="${t}">${curl}</g>`).join('')}${rays}</svg>`);
+// skyline
+let s='',x=0;while(x<400){const w=R(14,30),h=R(22,70);s+=`<rect x="${x}" y="${100-h}" width="${w+.5}" height="${h}" fill="#0a1030"/>`;for(let y=106-h;y<96;y+=9)for(let c=x+3;c<x+w-3;c+=6)if(Math.random()<.35)s+=`<rect x="${c}" y="${y}" width="2" height="3" fill="#ffd98a" opacity="${R(.3,.9)}"/>`;x+=w}
+$('#city').innerHTML=s;
+
+const cv=$('#fx'),g=cv.getContext('2d');let W,H,box,P=[],C=[],K=[],opened=false,nextShow=0,timers=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)};
+addEventListener('resize',size);size();
+const stars=[...Array(70)].map(()=>[Math.random(),Math.random()*.7,R(.5,1.5),R(0,6)]);
+const cols=['#ffd873','#ff6fae','#7fe3d0','#8fb8ff','#ffffff','#ff9b5e'];
+const pic=(u,v)=>[box.left+box.width*u,box.top+box.height*v];
+// sound only ever follows a tap
+let ac;const boom=()=>{if(!ac)return;const t=ac.currentTime,n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.9,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**4;n.buffer=b;const f=ac.createBiquadFilter(),v=ac.createGain();f.type='lowpass';f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(120,t+.6);v.gain.value=.35;n.connect(f).connect(v).connect(ac.destination);n.start()};
+const chime=()=>{if(!ac)return;[523,659,784,1047,1319].forEach((q,i)=>{const t=ac.currentTime+i*.13,o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=q;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.14,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+1.3);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1.4)})};
+const wake=()=>{try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}};
+
+const burst=(x,y,p=1,c=pick(cols),snd)=>{if(P.length>1400)return;const n=70*p+20|0,c2=pick(cols);for(let i=0;i<n;i++){const a=i/n*6.283,v=R(.75,1)*4.4*p*(i%3?1:.55);P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:R(.011,.018),c:i%3?c:c2,w:1.8})}if(snd)boom()};
+const rocket=(x,y,p,snd)=>K.push({x:x+R(-30,30),y:H,tx:x,ty:y,p,snd,t:0,c:pick(cols)});
+const confetti=n=>{for(let i=0;i<n;i++)C.push({x:R(0,W),y:R(-H*.7,-10),vy:R(1.3,2.8),s:R(5,10),a:R(0,6),r:R(.04,.13),c:pick(['#ffd873','#f3b93f','#ff6fae','#fff3cf','#8fb8ff']),o:R(0,6)})};
+const popper=()=>{for(const sd of[0,1])for(let i=0;i<45;i++)C.push({x:sd?W:0,y:H*.75,vx:(sd?-1:1)*R(2,W/75+4),vy:-R(6,15),s:R(5,10),a:R(0,6),r:R(.08,.2),c:pick(cols),o:R(0,6),g:1})};
+const sky=[[.765,.27],[.63,.33],[.427,.345],[.285,.28],[.88,.285]];
+const later=(f,t)=>timers.push(setTimeout(f,t));
+
+const open=()=>{if(opened)return;opened=true;B.classList.add('open');if(calm)return;chime();
+ later(()=>{popper();confetti(90)},700);
+ sky.forEach(([u,v],i)=>later(()=>{const[a,b]=pic(u,v);burst(a,b,.6,undefined,1)},1300+i*320));
+ [.15,.85,.5].forEach((u,i)=>later(()=>rocket(W*u,H*R(.08,.2),1.1,1),1500+i*450));
+ nextShow=performance.now()+4200};
+const close=()=>{timers.forEach(clearTimeout);timers=[];P=[];C=[];K=[];opened=false;B.classList.remove('open');later(open,1600)};
+$('#seal').onclick=e=>{e.stopPropagation();wake();open()};
+$('#again').onclick=e=>{e.stopPropagation();wake();close()};
+B.addEventListener('click',e=>{wake();if(!opened)return open();if(!calm)rocket(e.clientX,e.clientY,.95,1)});
+
+let last=0;const tick=t=>{requestAnimationFrame(tick);const k=Math.min((t-last)/16.7,3)||1;last=t;g.clearRect(0,0,W,H);box=$('#card').getBoundingClientRect();
+ for(const[a,b,r,o]of stars){const X=a*W,Y=b*H;if(X>box.left&&X<box.right&&Y>box.top&&Y<box.bottom)continue;g.globalAlpha=.35+.5*Math.abs(Math.sin(t/1100+o));g.fillStyle='#fff3cf';g.beginPath();g.arc(X,Y,r,0,7);g.fill()}
+ if(opened&&!document.hidden&&t>nextShow){nextShow=t+R(900,1900);if(Math.random()<.5){const[u,v]=pick(sky),[a,b]=pic(u,v);burst(a,b,R(.4,.65))}else{const side=W-box.width>300;rocket(side?pick([R(0,box.left),R(box.right,W)]):R(0,W),side?R(H*.1,H*.5):R(10,Math.max(30,box.top)),R(.6,1.1))}if(C.length<50)confetti(14)}
+ if(opened){ // the sparkler and the 2027 stick in the picture come alive
+  const w=box.width/895,[a,b]=pic(.85,.454);for(let i=0;i<3*k;i++){const q=R(0,6.28),v=R(1,3.6)*w;P.push({x:a,y:b,vx:Math.cos(q)*v,vy:Math.sin(q)*v,l:.8,d:R(.03,.06),c:pick(['#ffe08a','#fff','#ffb347']),w:1.3})}
+  if(Math.random()<.06*k){const[c,d]=pic(R(.08,.2),R(.415,.46));P.push({x:c,y:d,vx:0,vy:0,l:1,d:.03,c:'#fff',star:R(5,11)*w})}
+  if(Math.random()<.1*k){const[c,d]=pic(R(.17,.84),R(.11,.265));P.push({x:c,y:d,vx:0,vy:0,l:1,d:.025,c:'#fffbe6',star:R(8,20)*w})}
+ }
+ g.lineCap='round';
+ K=K.filter(r=>{r.t+=.022*k;const e=1-(1-Math.min(r.t,1))**2,x=r.x+(r.tx-r.x)*e,y=H+(r.ty-H)*e;g.globalAlpha=.9;g.strokeStyle='#ffe3a0';g.lineWidth=2.2;g.beginPath();g.moveTo(x,y);g.lineTo(x-(r.tx-r.x)*.03,y+18*(1-e)+4);g.stroke();if(r.t>=1){burst(r.tx,r.ty,r.p,r.c,r.snd);return false}return true});
+ P=P.filter(p=>{p.l-=p.d*k;if(p.l<=0)return false;g.globalAlpha=Math.min(1,p.l*1.3);
+  if(p.star){const z=p.star*Math.sin(p.l*3.14);g.fillStyle=p.c;g.beginPath();for(let i=0;i<8;i++){const q=i*.7854,r=i%2?z*.16:z;g.lineTo(p.x+Math.cos(q)*r,p.y+Math.sin(q)*r)}g.fill();return true}
+  const f=.965**k;p.vx*=f;p.vy=p.vy*f+.035*k;p.x+=p.vx*k;p.y+=p.vy*k;g.strokeStyle=p.c;g.lineWidth=p.w;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*4,p.y-p.vy*4);g.stroke();return true});
+ g.globalAlpha=1;
+ C=C.filter(c=>{if(c.g){c.vy=Math.min(c.vy+.28*k,2.6);c.vx*=.97**k;c.x+=c.vx*k}c.y+=c.vy*k;c.x+=Math.sin(t/600+c.o)*.6*k;c.a+=c.r*k;g.save();g.translate(c.x,c.y);g.rotate(c.a);g.scale(1,Math.cos(c.a*1.7));g.fillStyle=c.c;g.fillRect(-c.s/2,-c.s/4,c.s,c.s/2);g.restore();return c.y<H+20});
+};
+if(!calm)requestAnimationFrame(tick);
+// opens by itself once the picture has loaded, for anyone who doesn't tap
+const im=$('img'),go=()=>later(open,calm?0:2600);im.complete?go():(im.onload=im.onerror=go);
+}</script></body></html>
